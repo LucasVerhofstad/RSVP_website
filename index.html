@@ -11,15 +11,16 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
-    :root {
-      --primary-color: #5c6b57;
-      --primary-hover: #485444;
-      --bg-color: #faf8f5;
+  :root {
+      --primary-color: #164273;      /* Diep Amalfi-blauw voor koppen en knoppen */
+      --primary-hover: #0e2c4f;
+      --bg-color: #fffdf5;
       --card-bg: #ffffff;
-      --text-color: #2c302e;
-      --subtext-color: #666;
-      --border-color: #e2ded8;
-      --accent-color: #d4a373;
+      --text-color: #1a2530;
+      --subtext-color: #52606d;
+      --border-color: #f3e394;
+      --accent-color: #ffd60a;       /* Fel citroengeel */
+      --accent-hover: #f0c400;
     }
 
     * {
@@ -30,7 +31,16 @@
 
     body {
       font-family: 'Montserrat', sans-serif;
-      background-color: var(--bg-color);
+      /* Geel-witte verticale strepen zoals op het dolce vita-doek */
+      background-color: #ffffff;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #fff3a1 0px,
+        #fff3a1 36px,
+        #ffffff 36px,
+        #ffffff 72px
+      );
+      background-attachment: fixed;
       color: var(--text-color);
       line-height: 1.6;
       padding: 20px;
@@ -48,31 +58,44 @@
     header {
       text-align: center;
       margin-bottom: 30px;
+      /* Witte achtergrond achter kop zodat de tekst er scherp uitspringt over de strepen */
+      background: rgba(255, 255, 255, 0.92);
+      padding: 22px 20px;
+      border-radius: 14px;
+      border: 2px solid var(--accent-color);
+      box-shadow: 0 6px 20px rgba(22, 66, 115, 0.08);
     }
 
     h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.8rem;
+      font-size: 3rem;
       font-weight: 600;
       color: var(--primary-color);
       margin-bottom: 5px;
     }
 
     .subtitle {
-      font-size: 0.95rem;
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: var(--primary-color);
+      font-weight: 600;
+      font-size: 0.85rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--accent-color);
-      margin-bottom: 15px;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 10px;
     }
 
     .intro-text {
       font-size: 0.95rem;
-      color: var(--subtext-color);
-      background: rgba(255, 255, 255, 0.7);
-      padding: 15px 20px;
-      border-radius: 8px;
+      color: var(--text-color);
+      background: #ffffff;
+      padding: 18px 22px;
+      border-radius: 12px;
       border: 1px solid var(--border-color);
+      border-left: 5px solid var(--accent-color);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
     }
 
     .view {
@@ -94,15 +117,16 @@
       border-radius: 12px;
       padding: 25px;
       margin-bottom: 25px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 6px 20px rgba(22, 66, 115, 0.07);
       border: 1px solid var(--border-color);
+      border-top: 5px solid var(--accent-color);
     }
 
     .guest-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.8rem;
+      font-size: 1.9rem;
       color: var(--primary-color);
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 2px solid var(--accent-color);
       padding-bottom: 10px;
       margin-bottom: 20px;
     }
@@ -128,16 +152,17 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      font-weight: normal;
-      background: var(--bg-color);
-      padding: 8px 16px;
+      font-weight: 500;
+      background: #fffdf5;
+      padding: 8px 18px;
       border-radius: 20px;
       border: 1px solid var(--border-color);
       transition: all 0.2s ease;
     }
 
     .radio-label:hover {
-      border-color: var(--primary-color);
+      border-color: var(--accent-color);
+      background: #fff6cc;
     }
 
     .radio-label input[type="radio"] {
@@ -151,13 +176,14 @@
       border-radius: 8px;
       font-family: inherit;
       font-size: 0.9rem;
-      background: var(--bg-color);
-      transition: border-color 0.2s;
+      background: #fffdf5;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input[type="text"]:focus, textarea:focus {
       outline: none;
-      border-color: var(--primary-color);
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(255, 214, 10, 0.25);
       background: #fff;
     }
 
@@ -165,28 +191,30 @@
       display: none;
       margin-top: 15px;
       padding-left: 15px;
-      border-left: 3px solid var(--primary-color);
+      border-left: 4px solid var(--accent-color);
       animation: fadeIn 0.3s ease;
     }
 
     .btn {
       display: inline-block;
       width: 100%;
-      background: var(--primary-color);
-      color: white;
+      background: var(--accent-color);
+      color: var(--primary-color);
       border: none;
-      padding: 14px 20px;
+      padding: 15px 20px;
       font-size: 1rem;
-      font-weight: 500;
+      font-weight: 600;
       border-radius: 8px;
       cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
       text-align: center;
       text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
     }
 
     .btn:hover {
-      background: var(--primary-hover);
+      background: var(--accent-hover);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
     }
 
     .btn:active {
@@ -194,14 +222,15 @@
     }
 
     .btn-secondary {
-      background: transparent;
+      background: #ffffff;
       color: var(--primary-color);
-      border: 1px solid var(--primary-color);
+      border: 2px solid var(--accent-color);
+      box-shadow: none;
       margin-top: 15px;
     }
 
     .btn-secondary:hover {
-      background: var(--bg-color);
+      background: #fff6cc;
       color: var(--primary-hover);
     }
 
@@ -251,7 +280,7 @@
   <div class="container">
     <header>
       <div class="subtitle">Ga je met ons meevieren?</div>
-      <h1>Lucas & Marina</h1>
+      <h1>Bruiloft Lucas & Marina</h1>
     </header>
 
     <!-- LADER / SPINNER -->
